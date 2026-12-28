@@ -1,0 +1,58 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { BASE, img, contacts, NOTE } from "../data/site";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const to = (id: string) => (onHome ? `#${id}` : `${BASE}#${id}`);
+const anchors = [
+  { id: "projects", label: "Проекти" },
+  { id: "wall", label: "Технологія" },
+  { id: "process", label: "Як будуємо" },
+  { id: "services", label: "Послуги" },
+  { id: "contact", label: "Контакти" },
+];
+const future = ["Каталог", "Ціна і домокомплекти", "Портфоліо", "Про нас"];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href={onHome ? "#top" : BASE} aria-label="Сервус Прикарпаття — на початок сторінки">
+      <img src={img("logo.webp")} width="300" height="90" alt="Сервус Івано-Франківськ" />
+    </a>
+    <nav class="nav-desktop" aria-label="Розділи сторінки">
+      <ul>
+        {anchors.map((a) => <li><a href={to(a.id)}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone mono" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href={contacts.phoneMain.href}>Розрахувати</a>
+      <a class="icon-btn site-header__call" href={contacts.phoneMain.href} aria-label={`Зателефонувати ${contacts.phoneMain.label}`}><Icon name="phone" /></a>
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Меню"><span class="menu__bars" aria-hidden="true"></span></summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {anchors.map((a) => <li><a href={to(a.id)}>{a.label}</a></li>)}
+            </ul>
+            <p class="menu__label mono">Повна версія сайту</p>
+            <ul class="menu__future">
+              {future.map((f) => <li><FutureLink note={NOTE}>{f}</FutureLink></li>)}
+            </ul>
+          </nav>
+          <p class="menu__phones mono">
+            <a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href={contacts.phoneAlt.href}>{contacts.phoneAlt.label}</a>
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  // Close the mobile menu after picking an anchor.
+  const menu = document.querySelector<HTMLDetailsElement>(".menu");
+  menu?.querySelectorAll("a[href*='#']").forEach((a) => a.addEventListener("click", () => menu.removeAttribute("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.open) { menu.removeAttribute("open"); menu.querySelector("summary")?.focus(); } });
+</script>

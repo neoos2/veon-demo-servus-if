@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="mobile-bar" aria-label="Швидкий зв’язок" data-rec="R-003">
+  <a href={contacts.phoneMain.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+  <a href={contacts.viber}><Icon name="viber" /><span>Viber</span></a>
+  <a href={contacts.telegram}><Icon name="telegram" /><span>Telegram</span></a>
+</nav>
+<script>
+  // The channel bar appears after the first screen (always visible without JS).
+  const hero = document.getElementById("hero");
+  const root = document.documentElement;
+  if (hero && "IntersectionObserver" in window) {
+    root.classList.add("bar-wait");
+    new IntersectionObserver(([e]) => root.classList.toggle("bar-on", !e.isIntersecting), { rootMargin: "-40% 0px 0px 0px" }).observe(hero);
+  }
+</script>

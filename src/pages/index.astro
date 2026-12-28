@@ -1,0 +1,306 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import { img, contacts, projects, kits, services, offices, NOTE } from "../data/site";
+
+const title = "Будинки з SIP-панелей під ключ в Івано-Франківську — Сервус Прикарпаття";
+const description = "Енергоефективні будинки з SIP-панелей під ключ від 410 €/м²: шість проектів 73–110 м², власний завод у Дрогобичі, офіс в Івано-Франківську. Телефон +38 067 732 34 37.";
+const [lead, ...rest] = projects;
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      name: "Сервус Прикарпаття",
+      telephone: ["+380677323437", "+380959329020"],
+      email: contacts.email,
+      address: { "@type": "PostalAddress", streetAddress: "вул. В. Симоненка 23, офіс 302", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+      geo: { "@type": "GeoCoordinates", latitude: 48.938059, longitude: 24.751654 },
+      sameAs: ["https://www.instagram.com/servus.if.ua/", "https://www.facebook.com/servus.if.ua", "https://www.tiktok.com/@servus_if", "https://t.me/servus_if"],
+    },
+    ...projects.map((p) => ({
+      "@type": "Product",
+      name: `Будинок з SIP-панелей «${p.name}», ${p.area}`,
+      offers: { "@type": "Offer", priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", minPrice: Number(p.price.replace(/\D/g, "")), priceCurrency: "EUR", unitText: "м²" } },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-006">
+  <script slot="head" data-rec="SE-R002" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <!-- 1. HERO -->
+  <Section id="hero" class="hero" rec="R-001">
+    <div class="container hero__sheet">
+      <div class="hero__text">
+        <h1 class="hero__title" data-rec="SE-R001">Будинки з SIP-панелей під ключ на Прикарпатті</h1>
+        <p class="hero__price mono"><strong>від 410 €/м²</strong> <span class="hero__price-note">· проект Одісей, 110 м²</span></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" />Розрахувати мій будинок</a>
+          <a class="btn btn--ghost hero__more" href="#projects">Дивитись проекти</a>
+        </div>
+        <ul class="hero__channels" aria-label="Месенджери">
+          <li><a class="chip" href={contacts.viber}><Icon name="viber" />Viber</a></li>
+          <li><a class="chip" href={contacts.telegram}><Icon name="telegram" />Telegram</a></li>
+          <li class="hero__phone-alt mono"><a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a></li>
+        </ul>
+        <p class="hero__lead hero__lead--after">Проектуємо, виготовляємо на власному заводі в Дрогобичі та збираємо теплі каркасно-панельні будинки. Менеджер офісу в Івано-Франківську порахує вартість за вашим проектом.</p>
+      </div>
+      <figure class="hero__figure">
+        <div class="hero__frame">
+          <picture>
+            <source media="(max-width: 767px)" srcset={img("hero-m.webp")} width="560" height="699" />
+            <img src={img("hero-1000.webp")} srcset={`${img("hero-640.webp")} 640w, ${img("hero-1000.webp")} 1000w`} sizes="(min-width: 1024px) 680px, 100vw" width="1000" height="662" alt="Сучасний будинок з SIP-панелей зі скляним фронтоном і терасою — рендер проекту Сервус" fetchpriority="high" decoding="async" />
+          </picture>
+          <span class="dim dim--top" data-v="фронтон · скління на всю висоту" aria-hidden="true"></span>
+          <span class="dim dim--side" data-v="SIP-панелі" aria-hidden="true"></span>
+          <span class="dim dim--bottom" data-v="тераса" aria-hidden="true"></span>
+        </div>
+        <figcaption class="mono">Рендер проекту Сервус · сучасний будинок в амбарному стилі</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. PROJECTS -->
+  <Section id="projects" class="section projects" rec="R-002">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow mono">Аркуш 02 · Проекти</p>
+        <h2>Шість проектів з площею і ціною за метр</h2>
+        <p class="section-head__lead">Ціна «під ключ» вказана за квадратний метр. Точну вартість менеджер рахує за обраним проектом і ділянкою.</p>
+      </header>
+      <div class="spec">
+        <article class="spec-lead" data-reveal>
+          <div class="spec-lead__img">
+            <img src={img(`${lead.slug}-960.webp`)} srcset={`${img(`${lead.slug}-360.webp`)} 360w, ${img(`${lead.slug}-960.webp`)} ${lead.w}w`} sizes="(min-width: 1024px) 680px, 100vw" width={lead.w} height={lead.h} alt={`Рендер будинку за проектом ${lead.name}`} loading="lazy" decoding="async" />
+          </div>
+          <div class="spec-lead__meta">
+            <h3>Одісей</h3>
+            <dl class="spec-lead__dl mono">
+              <div><dt>площа</dt><dd>{lead.area}</dd></div>
+              <div><dt>тип</dt><dd>{lead.type}</dd></div>
+              <div><dt>під ключ</dt><dd class="price">{lead.price}</dd></div>
+            </dl>
+            <FutureLink class="link-arrow" note={NOTE}>Сторінка проекту</FutureLink>
+          </div>
+        </article>
+        <div class="spec-table" data-reveal style="--reveal-delay:120ms">
+          <p class="spec-table__head mono" aria-hidden="true"><span>проект</span><span>площа</span><span>під ключ</span></p>
+          <ul class="spec-table__rows">
+            {rest.map((p) => (
+              <li>
+                <FutureLink class="spec-row" note={NOTE}>
+                  <span class="spec-row__thumb"><img src={img(`${p.slug}-360.webp`)} width={p.wSmall} height={p.hSmall} alt="" loading="lazy" decoding="async" /></span>
+                  <span class="spec-row__name">{p.name}{p.type && <span class="spec-row__type mono"> · {p.type}</span>}</span>
+                  <span class="spec-row__area mono">{p.area}</span>
+                  <span class="spec-row__price mono">{p.price}</span>
+                </FutureLink>
+              </li>
+            ))}
+          </ul>
+          <FutureLink class="btn btn--outline spec-table__all" note={NOTE}>Усі проекти каталогу</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. FORMATS -->
+  <Section id="formats" class="section formats" rec="R-004">
+    <div class="container formats__grid">
+      <header class="section-head formats__head" data-reveal>
+        <p class="eyebrow mono">Аркуш 03 · Формат</p>
+        <h2>Під ключ чи домокомплект — дві різні ціни</h2>
+        <p class="section-head__lead">«Від 410 €/м²» — це готовий будинок. Домокомплект — каркас із SIP-панелей заводу, який можна змонтувати з нашою бригадою.</p>
+      </header>
+      <div class="formats__switch" data-reveal style="--reveal-delay:100ms">
+        <fieldset class="seg">
+          <legend class="visually-hidden">Оберіть формат</legend>
+          <input type="radio" name="fmt" id="fmt-key" checked />
+          <label for="fmt-key">Під ключ</label>
+          <input type="radio" name="fmt" id="fmt-kit" />
+          <label for="fmt-kit">Домокомплект + монтаж</label>
+        </fieldset>
+        <div class="fmt-panel fmt-panel--key">
+          <p class="fmt-panel__price mono">від 410–450 €/м²</p>
+          <p class="fmt-panel__text">Проектування, виробництво і будівництво енергоефективного будинку під ключ. Ціна залежить від проекту: у шести проектах вище — від 410 до 450 €/м².</p>
+          <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" />Розрахувати під ключ</a>
+        </div>
+        <div class="fmt-panel fmt-panel--kit">
+          <table class="kit-table">
+            <caption class="visually-hidden">Ціна домокомплекту за метр квадратний</caption>
+            <thead><tr><th scope="col">Комплектація</th><th scope="col">1 поверх</th><th scope="col">2 поверхи</th></tr></thead>
+            <tbody>
+              {kits.map((k) => <tr><th scope="row">{k.name}</th><td class="mono">{k.one}</td><td class="mono">{k.two}</td></tr>)}
+            </tbody>
+          </table>
+          <p class="fmt-panel__text">Монтаж — <strong class="mono">від 45 €/м²</strong>. Фундамент і покрівлю можна замовити окремо — це супутні послуги.</p>
+          <div class="fmt-panel__row">
+            <a class="btn btn--primary" href={contacts.viber}><Icon name="viber" />Запитати у Viber</a>
+            <FutureLink class="link-arrow" note={NOTE}>Ціна і домокомплекти</FutureLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. WALL -->
+  <Section id="wall" class="section wall">
+    <div class="container wall__grid">
+      <header class="section-head wall__head" data-reveal>
+        <p class="eyebrow mono">Аркуш 04 · Технологія</p>
+        <h2>Стіна в розрізі</h2>
+        <p class="section-head__lead">Не «тепла технологія» загалом, а конкретні матеріали, з яких завод збирає кожну панель і перекриття.</p>
+        <ul class="stamps" aria-label="Заявлені характеристики">
+          <li class="stamp-mark"><span class="mono">CE</span><small>сертифікація</small></li>
+          <li class="stamp-mark"><span class="mono">REI 60</span><small>вогнестійкість</small></li>
+          <li class="stamp-mark"><span class="mono">9 балів</span><small>сейсмостійкість</small></li>
+        </ul>
+      </header>
+      <div class="wall__legend" data-reveal style="--reveal-delay:80ms">
+        <ol class="callouts">
+            <li><span class="callouts__n mono">1</span><span><b>OSB EGGER</b> — зовнішня плита SIP-панелі</span></li>
+            <li><span class="callouts__n mono">2</span><span><b>Neopor</b> — графітовий утеплювач усередині панелі</span></li>
+            <li><span class="callouts__n mono">3</span><span><b>OSB EGGER</b> — внутрішня плита</span></li>
+            <li><span class="callouts__n mono">4</span><span><b>Двотаврова балка</b> — у перекриттях</span></li>
+            <li><span class="callouts__n mono">5</span><span><b>Ферми MiTek</b> — каркас даху</span></li>
+          </ol>
+      </div>
+      <figure class="section-cut" data-reveal style="--reveal-delay:120ms">
+        <div class="section-cut__draw" aria-hidden="true">
+          <span class="layer layer--osb layer--out"><i>1</i></span>
+          <span class="layer layer--core"><i>2</i></span>
+          <span class="layer layer--osb layer--in"><i>3</i></span>
+        </div>
+        <figcaption class="visually-hidden">Розріз SIP-панелі: дві плити OSB EGGER і утеплювач Neopor між ними</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 5. PROCESS -->
+  <Section id="process" class="section process" rec="R-008">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow mono">Аркуш 05 · Як будуємо</p>
+        <h2>Терміни етапів і оплата частинами</h2>
+      </header>
+      <div class="ruler" data-reveal>
+        <ol class="ruler__track">
+          <li class="ruler__seg" style="--w:21">
+            <span class="ruler__bar"></span>
+            <span class="ruler__days mono">21 робочий день</span>
+            <span class="ruler__what">Виготовлення домокомплекту на заводі</span>
+          </li>
+          <li class="ruler__seg" style="--w:13">
+            <span class="ruler__bar"></span>
+            <span class="ruler__days mono">12–14 днів</span>
+            <span class="ruler__what">Фундамент</span>
+          </li>
+          <li class="ruler__seg" style="--w:16">
+            <span class="ruler__bar"></span>
+            <span class="ruler__days mono">~16 днів</span>
+            <span class="ruler__what">Збірка будинку до 150 м²</span>
+          </li>
+        </ol>
+      </div>
+      <div class="pay" data-reveal>
+        <h3 class="pay__title">Оплата домокомплекту — трьома частинами</h3>
+        <div class="pay__bar" aria-hidden="true">
+          <span style="--w:5"></span><span style="--w:55"></span><span style="--w:40"></span>
+        </div>
+        <ol class="pay__list mono">
+          <li style="--w:5"><b>5 %</b></li>
+          <li style="--w:55"><b>55 %</b></li>
+          <li style="--w:40"><b>40 %</b></li>
+        </ol>
+        <p class="pay__note">Графік платежів і склад кожного етапу менеджер пояснює під час розрахунку.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. SERVICES -->
+  <Section id="services" class="section services">
+    <div class="container services__grid">
+      <aside class="expert" data-reveal>
+        <p class="expert__tag mono">безкоштовно</p>
+        <h2 class="expert__title">Будівельний експерт</h2>
+        <p>Маєте кошторис іншого підрядника? Надішліть його — експерт Сервус проаналізує позиції та ціни.</p>
+        <div class="expert__actions">
+          <a class="btn btn--primary" href={contacts.telegram}><Icon name="telegram" />Надіслати в Telegram</a>
+          <a class="link-mail" href={`mailto:${contacts.email}`}><Icon name="mail" />{contacts.email}</a>
+        </div>
+      </aside>
+      <div class="services__list" data-reveal style="--reveal-delay:120ms">
+        <h3 class="eyebrow mono">Аркуш 06 · Супутні послуги</h3>
+        <ul class="svc">
+          {services.map((s) => <li>{s}</li>)}
+        </ul>
+        <div class="also">
+          <h3>Будуємо не лише житло</h3>
+          <p>Комерційні об’єкти — міні-готелі, готельні комплекси, навчальні заклади, конференц-зали, торгові майданчики. А також бані-сауни і дачні будинки.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. OFFICES -->
+  <Section id="offices" class="section offices">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow mono">Аркуш 07 · Де ми</p>
+        <h2>Офіс у Франківську, завод у Дрогобичі</h2>
+        <p class="section-head__lead">Панелі та домокомплекти виготовляє власне виробництво — без посередників між заводом і вашою ділянкою. Будуємо по всій Україні.</p>
+      </header>
+      <div class="offices__grid">
+        {offices.map((o, i) => (
+          <article class="stamp" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+            <p class="stamp__kind mono">{o.kind}</p>
+            <h3 class="stamp__city">{o.city}</h3>
+            <p class="stamp__addr">{o.address}</p>
+            <p class="stamp__note">{o.note}</p>
+            <a class="link-arrow" href={o.map} rel="noopener"><Icon name="pin" />Відкрити на карті</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. CONTACT -->
+  <Section id="contact" class="section contact">
+    <div class="container contact__grid">
+      <header class="contact__head" data-reveal>
+        <p class="eyebrow mono">Аркуш 08 · Контакти</p>
+        <h2>Розрахуємо ваш будинок</h2>
+        <p>Надішліть проект або опишіть, який дім хочете, — менеджер офісу порахує вартість і терміни.</p>
+      </header>
+      <div class="contact__channels" data-reveal style="--reveal-delay:120ms">
+        <p class="contact__phones">
+          <a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+          <span class="sep">або</span>
+          <a href={contacts.phoneAlt.href}>{contacts.phoneAlt.label}</a>
+        </p>
+        <p class="contact__hint mono">Перший номер — також Viber, WhatsApp і Telegram</p>
+        <ul class="contact__btns">
+          <li><a class="btn btn--primary" href={contacts.viber}><Icon name="viber" />Viber</a></li>
+          <li><a class="btn btn--outline" href={contacts.whatsapp} rel="noopener"><Icon name="whatsapp" />WhatsApp</a></li>
+          <li><a class="btn btn--outline" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Telegram</a></li>
+          <li><a class="btn btn--outline" href={`mailto:${contacts.email}`}><Icon name="mail" />E-mail</a></li>
+        </ul>
+        <p class="contact__addr"><Icon name="pin" />Івано-Франківськ, {offices[0].address}, {offices[0].note}</p>
+      </div>
+    </div>
+  </Section>
+
+  <MobileBar />
+  <Footer slot="footer" />
+</Base>
+<script>
+  // Hero dimension lines draw once the page is loaded (text is visible immediately).
+  requestAnimationFrame(() => document.documentElement.classList.add("hero-on"));
+</script>

@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { BASE, contacts } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — Сервус Прикарпаття" description="Такої сторінки немає. Поверніться на головну Сервус Прикарпаття.">
+  <Header slot="header" onHome={false} />
+  <section class="section">
+    <div class="container section-head">
+      <h1 class="hero__title">Такої сторінки немає</h1>
+      <p class="section-head__lead">Можливо, адресу змінено. Почніть із головної або зателефонуйте в офіс.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={BASE}>На головну</a>
+        <a class="btn btn--outline" style="white-space:nowrap" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      </div>
+    </div>
+  </section>
+  <Footer slot="footer" onHome={false} />
+</Base>

@@ -1,0 +1,39 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { BASE, contacts, socials, offices, NOTE } from "../data/site";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const future = ["Каталог проектів", "Ціна і домокомплекти", "Портфоліо", "Про нас"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__mark" href={onHome ? "#top" : BASE}>Сервус <span>Прикарпаття</span></a>
+      <p>Енергоефективні будинки з SIP-панелей: проект, виробництво в Дрогобичі, будівництво під ключ.</p>
+    </div>
+    {offices.map((o) => (
+      <div class="stamp stamp--dark">
+        <p class="stamp__kind mono">{o.kind}</p>
+        <p class="stamp__city">{o.city}</p>
+        <p>{o.address}</p>
+      </div>
+    ))}
+    <div class="site-footer__col">
+      <p class="mono site-footer__label">Зв’язок</p>
+      <ul class="site-footer__list">
+        <li><a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a></li>
+        <li><a href={contacts.phoneAlt.href}>{contacts.phoneAlt.label}</a></li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <ul class="site-footer__inline" aria-label="Соцмережі">
+      {socials.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <ul class="site-footer__inline site-footer__future" aria-label="Розділи повної версії">
+      {future.map((f) => <li><FutureLink note={NOTE}>{f}</FutureLink></li>)}
+    </ul>
+    <p class="site-footer__copy">© Сервус Прикарпаття</p>
+  </div>
+</footer>

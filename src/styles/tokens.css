@@ -1,0 +1,55 @@
+/* Hallmark · shape: asymmetric sheet 5/7 · genre: modern-minimal · theme: custom · job: hire · idea: "Аркуш проекту: главная читается как архитектурный лист — размерные линии, разрез стены и шкала сроков" · vibe: "точний теплий креслярський аркуш" ·
+ * paper: #F4F1EA · accent: #E3B21B · display: Geologica · body: Geologica · hero: H1 і ціна зліва на папері, рендер клієнта з розмірними лініями справа · nav: thin paper bar with anchors, phone, button · footer: dark pine, two address stamps · imagery: client photos · signature: wall section with labelled layers
+ * axes: warm-paper/geometric-sans/sun-mark · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, client renders carry watermarks — cropped where possible */
+/* Client design tokens from design/concept.md (veon-concept colors, fonts). */
+:root {
+  --color-bg: #F4F1EA;
+  --color-surface: #FFFFFF;
+  --color-text: #17201B;
+  --color-muted: #5A625C;
+  --color-primary: #046635;
+  --color-primary-hover: #035229;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E3B21B;
+  --color-dark: #0E2A1D;
+  --color-on-dark: #F4F1EA;
+  --color-on-dark-muted: #B9C2B8;
+  --color-line: #C9C3B4;
+  --color-line-dark: #2F4A3B;
+  --color-accent-ink: #17201B;
+  --color-shadow: rgb(23 32 27 / .45);
+  --color-hatch: rgb(244 241 234 / .35);
+  --color-dot: rgb(227 178 27 / .55);
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Geologica", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* type scale 1.25 */
+  --fs-xs: 0.875rem;   /* 14 */
+  --fs-s: 1rem;        /* 16 */
+  --fs-m: 1.25rem;     /* 20 */
+  --fs-l: 1.5625rem;   /* 25 */
+  --fs-xl: clamp(1.875rem, 1.4rem + 1.6vw, 2.4375rem); /* 30–39 */
+  --fs-xxl: clamp(2.375rem, 1.3rem + 3.6vw, 4.75rem);  /* 38–76 */
+
+  --s-1: 0.5rem;  /* 8 */
+  --s-2: 1rem;    /* 16 */
+  --s-3: 1.5rem;  /* 24 */
+  --s-4: 2rem;    /* 32 */
+  --s-5: 3rem;    /* 48 */
+  --s-6: 4rem;    /* 64 */
+  --s-7: 6rem;    /* 96 */
+  --s-8: 8rem;    /* 128 */
+  --section-y: clamp(4rem, 2.5rem + 5vw, 8rem);
+
+  --radius: 2px;
+  --tap: 48px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 220ms;
+  --space: clamp(1.5rem, 0.6rem + 2.8vw, 4rem);
+  --container: 1200px;
+}
